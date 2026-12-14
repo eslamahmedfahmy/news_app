@@ -57,6 +57,8 @@ What the branch changed to get there:
 - Dependencies that no longer compile on this toolchain: `cached_network_image` 3.2.3 to 3.4.1 (its
   `DecoderCallback` type is gone from the framework) and `http` 0.13.5 to 1.2.2, which the newer
   `flutter_cache_manager` requires. The minimum SDK constraint went from 2.19 to 3.0.
+- `shared_preferences` moved from 2.0.16 to 2.5.x: `shared_preferences_android` 2.0.15 declares no Android
+  namespace, which AGP 9 rejects, so the APK step failed with "Namespace not specified".
 - The default counter test tapped a counter this app does not have, so it could never pass, and a widget test
   of the whole app needs a live API key and a preferences store. The tests are unit tests of the light and dark
   themes instead, which is what can be checked without the network.
