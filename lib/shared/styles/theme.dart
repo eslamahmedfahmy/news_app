@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hexcolor/hexcolor.dart';
 
@@ -56,7 +56,7 @@ ThemeData darkMode=ThemeData(
   scaffoldBackgroundColor: HexColor('333739'),
   appBarTheme: AppBarTheme(
     titleSpacing: 20.0,
-    color: HexColor('333739'),
+    backgroundColor: HexColor('333739'),
     titleTextStyle: const TextStyle(
       color: Colors.white,
       fontSize: 20.0,

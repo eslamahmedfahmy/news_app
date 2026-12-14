@@ -1,7 +1,7 @@
 // ignore_for_file: prefer_const_constructors, use_key_in_widget_constructors, prefer_const_literals_to_create_immutables, avoid_print
 
 import 'package:animated_text_kit/animated_text_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/layout/news_app/cubit/cubit.dart';
 import 'package:news_app/layout/news_app/cubit/states.dart';
@@ -21,7 +21,10 @@ class NewsLayout extends StatelessWidget {
           appBar: AppBar(
             title: Row(
               children: [
-                DefaultTextStyle(
+                // Flexible so the animated title shrinks instead of overflowing
+                // the app bar on a narrow phone (it overflowed by 135 pixels).
+                Flexible(
+                  child: DefaultTextStyle(
                   style:Theme.of(context).textTheme.titleMedium!,
                   child: AnimatedTextKit(
                     animatedTexts: [
@@ -30,8 +33,9 @@ class NewsLayout extends StatelessWidget {
                     isRepeatingAnimation: true,
                     repeatForever: true,
                   ),
+                  ),
                 ),
-                SizedBox(width: 5.0,),
+                const SizedBox(width: 5.0),
                 Text(cubit.title[cubit.currentIndex],),
               ],
             ),
