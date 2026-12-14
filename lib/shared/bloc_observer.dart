@@ -1,27 +1,30 @@
+import 'dart:developer' as developer;
+
 import 'package:bloc/bloc.dart';
 
 class MyBlocObserver extends BlocObserver {
   @override
   void onCreate(BlocBase bloc) {
     super.onCreate(bloc);
-    print('onCreate -- ${bloc.runtimeType}');
+    developer.log('onCreate -- ${bloc.runtimeType}', name: 'bloc');
   }
 
   @override
   void onChange(BlocBase bloc, Change change) {
     super.onChange(bloc, change);
-    print('onChange -- ${bloc.runtimeType}, $change');
+    developer.log('onChange -- ${bloc.runtimeType}, $change', name: 'bloc');
   }
 
   @override
   void onError(BlocBase bloc, Object error, StackTrace stackTrace) {
-    print('onError -- ${bloc.runtimeType}, $error');
+    developer.log('onError -- ${bloc.runtimeType}, $error',
+        name: 'bloc', error: error, stackTrace: stackTrace);
     super.onError(bloc, error, stackTrace);
   }
 
   @override
   void onClose(BlocBase bloc) {
     super.onClose(bloc);
-    print('onClose -- ${bloc.runtimeType}');
+    developer.log('onClose -- ${bloc.runtimeType}', name: 'bloc');
   }
 }
