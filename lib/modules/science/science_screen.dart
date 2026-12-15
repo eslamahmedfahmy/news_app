@@ -14,7 +14,12 @@ class ScienceScreen extends StatelessWidget {
     return BlocConsumer<NewsCubit, NewsStates>(
       listener: (context, state) => NewsCubit(),
       builder: (context, state) {
-        List<dynamic> list = NewsCubit.get(context).science;
+        var cubit = NewsCubit.get(context);
+        List<dynamic> list = cubit.science;
+        if (!cubit.scienceLoading && list.isEmpty) {
+          return emptyMessage(
+              cubit.scienceError ?? 'No articles for this country.');
+        }
         return articleBuilder(list);
       },
     );

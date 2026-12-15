@@ -8,6 +8,18 @@ import 'package:news_app/layout/news_app/cubit/states.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:news_app/modules/web_view/web_view_screen.dart';
 
+/// Shown when a tab has nothing to list: a missing key, a failed request, or
+/// an empty result. Without it the tab spun forever and said nothing.
+Widget emptyMessage(String text) => Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+
 Widget defaultFromField({
   required BuildContext context,
   required TextEditingController controller,

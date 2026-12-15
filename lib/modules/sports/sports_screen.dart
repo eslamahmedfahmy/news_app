@@ -13,7 +13,12 @@ class SportsScreen extends StatelessWidget {
     return BlocConsumer<NewsCubit,NewsStates>(
       listener:(context,state)=>NewsCubit(),
       builder: (context,state){
-        var list =NewsCubit.get(context).sports;
+        var cubit = NewsCubit.get(context);
+        var list = cubit.sports;
+        if (!cubit.sportsLoading && list.isEmpty) {
+          return emptyMessage(
+              cubit.sportsError ?? 'No articles for this country.');
+        }
         return  articleBuilder(list);
       },
     );
