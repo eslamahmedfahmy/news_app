@@ -13,7 +13,12 @@ class BusinessScreen extends StatelessWidget {
     return BlocConsumer<NewsCubit,NewsStates>(
       listener:(context,state){} ,
       builder: (context,state){
-        List<dynamic> list =NewsCubit.get(context).business;
+        var cubit = NewsCubit.get(context);
+        List<dynamic> list = cubit.business;
+        if (!cubit.businessLoading && list.isEmpty) {
+          return emptyMessage(
+              cubit.businessError ?? 'No articles for this country.');
+        }
         return  articleBuilder(list);
 
       },

@@ -3,26 +3,35 @@
 A news reader: five tabs (business, sports, science, search, settings), a web view for reading an article, and
 a light and dark theme that follows the saved setting.
 
-## No screenshots, and why
+## Screenshots
 
-**This README includes no screenshots.** The app fetches its articles from the NewsAPI service at runtime and
-needs a working API key for that. Without a live key the lists come back empty, and newsapi.org refuses
-browser requests from another origin, so a web build cannot fill its lists even with a key. A capture would
-show an empty app, so there is none.
+Real captures of the release web build, at 390x844, with a NewsAPI key passed at build time and the country
+switched to United States in the app bar.
+
+| Business | Sports | Science |
+| --- | --- | --- |
+| ![Business](docs/screenshots/business.png) | ![Sports](docs/screenshots/sports.png) | ![Science](docs/screenshots/science.png) |
 
 ## Two things to know before using it
 
-- **An API key is committed in the source.** `lib/layout/news_app/cubit/cubit.dart` holds a NewsAPI key in a
-  string field. It is in the repository history, so treat it as public: rotate it, and move the key to a
-  `--dart-define` or a local, untracked config before shipping anything.
+- **The key is not in the source any more.** The NewsAPI key is read at build time:
+  `flutter run --dart-define=NEWSAPI_KEY=<key>` (and the same flag for `flutter build`). Without it the tabs
+  show an error saying the key is missing instead of calling the API with an empty key.
+  The 2023 key that used to be committed here is still in the git history and is still live: the account that
+  owns it cannot be reached any more, so only NewsAPI support can disable it. A new free key was created and is
+  passed at build time; it is stored outside this repository, so no key is committed here.
 - **The lists need the network.** The cubit requests business, sports and science articles when the app starts,
-  so an offline run shows empty tabs with no explanation on screen.
+  so an offline run shows empty tabs.
+- **The default country shows nothing.** It starts on Egypt, and NewsAPI returns no Egypt headlines for any of
+  the three categories (zero results, checked today), so each tab says "No articles for this country" on first
+  launch. Switch the country from the app bar; the screenshots above use United States.
 
 ## Run it
 
 ```bash
 flutter pub get
-flutter run            # or: flutter run -d chrome
+flutter run --dart-define=NEWSAPI_KEY=<your key>          # or: flutter run -d chrome --dart-define=...
+flutter build web --dart-define=NEWSAPI_KEY=<your key>
 ```
 
 ## Project layout
@@ -44,7 +53,7 @@ test/                             unit tests for the themes
 | Static analysis | `flutter analyze` | No issues found (17 before) |
 | Unit tests | `flutter test` | 3 tests passed |
 | Android APK | `flutter build apk --debug` | Run by GitHub Actions on every push and pull request |
-| Screenshots | not possible without a live NewsAPI key, see above | none |
+| Screenshots | release web build, key passed with `--dart-define`, 390x844 | three, in `docs/screenshots/` |
 
 What the branch changed to get there:
 
@@ -68,5 +77,5 @@ What the branch changed to get there:
   failed. Moved to Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20 with the same applicationId and namespace.
 - MIT LICENSE, the CI workflow and a `.gitignore`.
 
-Not verified: the app against the live NewsAPI service, the Android APK beyond what CI runs, and nothing was
-tested on a physical device.
+Not verified: the Android APK beyond what CI runs, and nothing was tested on a physical device. The app was
+run against the live NewsAPI service for the screenshots above.

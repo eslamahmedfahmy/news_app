@@ -36,7 +36,12 @@ class SearchScreen extends StatelessWidget {
                     }
                 ),
               ),
-              Expanded(child: articleBuilder(list,isSearch: true)),
+              Expanded(
+                child: !NewsCubit.get(context).searchLoading && list.isEmpty
+                    ? emptyMessage(NewsCubit.get(context).searchError ??
+                        'No articles for this search.')
+                    : articleBuilder(list, isSearch: true),
+              ),
             ],
           ),
         );
