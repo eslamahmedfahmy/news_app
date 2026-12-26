@@ -2,9 +2,10 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
 class WebViewScreen extends StatelessWidget {
-  WebViewController controller=WebViewController();
-  WebViewScreen(String url){
+  WebViewController controller = WebViewController();
+  WebViewScreen(String url) {
     controller.loadRequest(Uri.parse(url));
   }
   @override
@@ -12,7 +13,7 @@ class WebViewScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: WebViewWidget(
-        controller:controller ,
+        controller: controller,
       ),
     );
   }
