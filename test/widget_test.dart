@@ -8,8 +8,10 @@ void main() {
   });
 
   test('the dark theme keeps the app bar and background in step', () {
-    expect(darkMode.appBarTheme.backgroundColor, darkMode.scaffoldBackgroundColor);
-    expect(darkMode.scaffoldBackgroundColor, isNot(lightMode.scaffoldBackgroundColor));
+    expect(
+        darkMode.appBarTheme.backgroundColor, darkMode.scaffoldBackgroundColor);
+    expect(darkMode.scaffoldBackgroundColor,
+        isNot(lightMode.scaffoldBackgroundColor));
   });
 
   test('both themes use Material 3 typography', () {

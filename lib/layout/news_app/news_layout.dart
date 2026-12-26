@@ -8,7 +8,6 @@ import 'package:news_app/layout/news_app/cubit/states.dart';
 import 'package:news_app/modules/search_screen/search_screen.dart';
 import 'package:news_app/shared/components/components.dart';
 
-
 class NewsLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -16,7 +15,7 @@ class NewsLayout extends StatelessWidget {
       listener: (context, state) => NewsStates,
       builder: (context, state) {
         var cubit = NewsCubit.get(context);
-        String country=cubit.country;
+        String country = cubit.country;
         return Scaffold(
           appBar: AppBar(
             title: Row(
@@ -25,24 +24,28 @@ class NewsLayout extends StatelessWidget {
                 // the app bar on a narrow phone (it overflowed by 135 pixels).
                 Flexible(
                   child: DefaultTextStyle(
-                  style:Theme.of(context).textTheme.titleMedium!,
-                  child: AnimatedTextKit(
-                    animatedTexts: [
-                      WavyAnimatedText( 'News in',),
-                    ],
-                    isRepeatingAnimation: true,
-                    repeatForever: true,
-                  ),
+                    style: Theme.of(context).textTheme.titleMedium!,
+                    child: AnimatedTextKit(
+                      animatedTexts: [
+                        WavyAnimatedText(
+                          'News in',
+                        ),
+                      ],
+                      isRepeatingAnimation: true,
+                      repeatForever: true,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 5.0),
-                Text(cubit.title[cubit.currentIndex],),
+                Text(
+                  cubit.title[cubit.currentIndex],
+                ),
               ],
             ),
             actions: [
               IconButton(
                 onPressed: () {
-                  navigateTo(context,SearchScreen());
+                  navigateTo(context, SearchScreen());
                 },
                 icon: Icon(
                   Icons.search,
@@ -50,167 +53,189 @@ class NewsLayout extends StatelessWidget {
               ),
               IconButton(
                 icon: Icon(
-                  cubit.isDark?Icons.sunny:Icons.dark_mode,
-                  color: cubit.isDark?Colors.orange:Colors.deepOrange[500],
+                  cubit.isDark ? Icons.sunny : Icons.dark_mode,
+                  color: cubit.isDark ? Colors.orange : Colors.deepOrange[500],
                 ),
                 onPressed: () {
                   NewsCubit.get(context).changeMode();
                 },
               ),
               PopupMenuButton(
-                icon: Text(country.toUpperCase(),
+                icon: Text(
+                  country.toUpperCase(),
                   style: TextStyle(
                     color: Theme.of(context).textTheme.labelMedium?.color,
-                  ),),
-                color:Theme.of(context).scaffoldBackgroundColor,
-                itemBuilder: (context)=>[
+                  ),
+                ),
+                color: Theme.of(context).scaffoldBackgroundColor,
+                itemBuilder: (context) => [
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='ar';
+                      onPressed: () {
+                        country = 'ar';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('Argentina',
+                      child: Text(
+                        'Argentina',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='au';
+                      onPressed: () {
+                        country = 'au';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('Australia',
+                      child: Text(
+                        'Australia',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='cn';
+                      onPressed: () {
+                        country = 'cn';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('China',
+                      child: Text(
+                        'China',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='eg';
+                      onPressed: () {
+                        country = 'eg';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('Egypt',
+                      child: Text(
+                        'Egypt',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='fr';
+                      onPressed: () {
+                        country = 'fr';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('Frances',
+                      child: Text(
+                        'France',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='de';
+                      onPressed: () {
+                        country = 'de';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('Germany',
+                      child: Text(
+                        'Germany',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='ru';
+                      onPressed: () {
+                        country = 'ru';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('Russia',
+                      child: Text(
+                        'Russia',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='sa';
+                      onPressed: () {
+                        country = 'sa';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('Saudi Arabia',
+                      child: Text(
+                        'Saudi Arabia',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='se';
+                      onPressed: () {
+                        country = 'se';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('Sweden',
+                      child: Text(
+                        'Sweden',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='ze';
+                      onPressed: () {
+                        country = 'za';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('South Africa',
+                      child: Text(
+                        'South Africa',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
+                    ),
+                  ),
                   PopupMenuItem(
                     child: TextButton(
-                      onPressed: (){
-                        country='us';
+                      onPressed: () {
+                        country = 'us';
                         Navigator.of(context).pop();
                         cubit.changeCountry(country);
                       },
-                      child: Text('United State',
+                      child: Text(
+                        'United States',
                         style: TextStyle(
                           color: Theme.of(context).textTheme.labelMedium?.color,
                         ),
                       ),
-                    ),),
-
+                    ),
+                  ),
                 ],
               ),
-
             ],
           ),
           body: cubit.screens[cubit.currentIndex],

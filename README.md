@@ -1,7 +1,7 @@
 # news_app
 
-A news reader: five tabs (business, sports, science, search, settings), a web view for reading an article, and
-a light and dark theme that follows the saved setting.
+A news reader: three tabs (business, sports, science) plus a search screen, a web view for reading an article,
+and a light and dark theme that follows the saved setting.
 
 ## Screenshots
 
@@ -39,7 +39,7 @@ flutter build web --dart-define=NEWSAPI_KEY=<your key>
 ```
 lib/main.dart                     app entry point, bloc observer, theme choice
 lib/layout/news_app/              the tabbed layout, its cubit and states
-lib/modules/                      the business, sports, science, search and settings screens
+lib/modules/                      the business, sports, science and search screens
 lib/modules/web_view/             the in-app article reader
 lib/shared/network/               dio setup and the NewsAPI end points
 lib/shared/styles/                the light and dark themes
@@ -51,7 +51,7 @@ test/                             unit tests for the themes
 | Check | Command | Result |
 | --- | --- | --- |
 | Static analysis | `flutter analyze` | No issues found (17 before) |
-| Unit tests | `flutter test` | 3 tests passed |
+| Unit tests | `flutter test` | 10 tests passed |
 | Android APK | `flutter build apk --debug` | Run by GitHub Actions on every push and pull request |
 | Screenshots | release web build, key passed with `--dart-define`, 390x844 | three, in `docs/screenshots/` |
 
@@ -70,6 +70,15 @@ What the branch changed to get there:
   namespace, which AGP 9 rejects, so the APK step failed with "Namespace not specified".
 - `webview_flutter` moved from 4.0.1 to 4.13.x: `webview_flutter_android` 3.3.0 declares no Android namespace,
   which AGP 9 rejects, so the APK step failed with "Namespace not specified".
+- Correctness fixes on this branch: a slow earlier search or country change can no longer overwrite a newer
+  answer (each tab keeps a request counter and drops stale replies), an empty search box sends no request, the
+  search field's controller is disposed with the screen, closing the app while a request is in flight no longer
+  throws, and the key travels in the `X-Api-Key` header instead of the URL.
+- Readable failures: a tab or a search now shows the message the service sent, or a plain sentence, instead of
+  Dio's raw exception text, which carried the request URI and meant nothing to a reader.
+- An article with a missing or malformed `publishedAt` or `url` no longer crashes the list; the timestamp is
+  hidden and the row is not tappable. South Africa was requested with the invalid country code `ze` and is now
+  `za`; the France and United States labels are spelled correctly.
 - The default counter test tapped a counter this app does not have, so it could never pass, and a widget test
   of the whole app needs a live API key and a preferences store. The tests are unit tests of the light and dark
   themes instead, which is what can be checked without the network.

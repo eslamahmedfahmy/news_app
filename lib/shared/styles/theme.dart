@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hexcolor/hexcolor.dart';
 
-ThemeData lightMode=ThemeData(
-  primarySwatch:Colors.deepOrange ,
+ThemeData lightMode = ThemeData(
+  primarySwatch: Colors.deepOrange,
   scaffoldBackgroundColor: Colors.white,
   appBarTheme: const AppBarTheme(
     titleSpacing: 20.0,
@@ -44,14 +44,12 @@ ThemeData lightMode=ThemeData(
       fontSize: 20.0,
       fontWeight: FontWeight.bold,
     ),
-
   ),
   iconTheme: const IconThemeData(
     color: Colors.black,
   ),
-
 );
-ThemeData darkMode=ThemeData(
+ThemeData darkMode = ThemeData(
   primarySwatch: Colors.deepOrange,
   scaffoldBackgroundColor: HexColor('333739'),
   appBarTheme: AppBarTheme(
@@ -92,7 +90,6 @@ ThemeData darkMode=ThemeData(
       fontSize: 20.0,
       fontWeight: FontWeight.bold,
     ),
-
   ),
   iconTheme: const IconThemeData(
     color: Colors.white,
