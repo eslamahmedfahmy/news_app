@@ -89,7 +89,7 @@ Widget articleBuilder(
           Center(child: isSearch ? Container() : CircularProgressIndicator()),
     );
 
-Widget buildArticleItem(article, context) {
+Widget buildArticleItem(dynamic article, BuildContext context) {
   if (article is! Map) return const SizedBox.shrink();
   final url = article['url'];
   final timestamp = articleTimestamp(article['publishedAt']);
@@ -166,7 +166,7 @@ Widget divider() => Padding(
       ),
     );
 
-void navigateTo(context, Widget) => Navigator.push(
+void navigateTo(BuildContext context, Widget page) => Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => Widget),
+      MaterialPageRoute(builder: (context) => page),
     );
